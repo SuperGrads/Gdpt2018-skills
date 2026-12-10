@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tạo câu lệnh cho AI — Skill giáo dục Việt Nam</title>
+<style>
+  :root {
+    --ink: #1a2332;
+    --paper: #faf8f3;
+    --accent: #0f5c4c;
+    --accent-light: #e4f0ec;
+    --line: #d9d3c5;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 28px 18px 64px; }
+  h1 { font-size: 1.4rem; margin-bottom: 4px; }
+  .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 22px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+  .tab-btn {
+    flex: 1;
+    padding: 11px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-align: center;
+  }
+  .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  label { display: block; font-weight: 600; font-size: 0.88rem; margin: 14px 0 6px; }
+  label:first-child { margin-top: 0; }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+  .hint { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  button.go {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+  }
+  button.go:hover { opacity: 0.92; }
+  #output-wrap { display: none; }
+  #output {
+    width: 100%;
+    min-height: 260px;
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: 0.82rem;
+    background: var(--accent-light);
+    border-color: var(--accent);
+  }
+  .copy-btn { background: var(--ink); margin-top: 10px; width: 100%; border: none; padding: 13px 22px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  .copied { background: #2d8f4e !important; }
+  .legal {
+    font-size: 0.78rem;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    margin-top: 28px;
+    padding-top: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📘 Tạo câu lệnh cho AI</h1>
+  <p class="sub">Chọn việc cần làm, điền thông tin, bấm "Tạo câu lệnh", rồi dán kết quả vào bất kỳ AI chat nào bạn đang dùng (Claude, ChatGPT, Grok, Gemini...). Không cần cài đặt, không gửi dữ liệu đi đâu cả — mọi thứ chạy ngay trên trình duyệt của bạn.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-giaoan" onclick="switchTab('giaoan')">Soạn kế hoạch bài dạy</button>
+    <button class="tab-btn" id="tab-dekt" onclick="switchTab('dekt')">Lập ma trận đề kiểm tra</button>
+  </div>
+
+  <!-- PANEL 1: KẾ HOẠCH BÀI DẠY -->
+  <div class="card panel active" id="panel-giaoan">
+    <label for="mon">Môn học *</label>
+    <input id="mon" type="text" placeholder="Ví dụ: Ngữ văn, Toán, Khoa học tự nhiên...">
+
+    <div class="row">
+      <div>
+        <label for="lop">Lớp *</label>
+        <select id="lop">
+          <option value="">— Chọn lớp —</option>
+          <optgroup label="Tiểu học">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </optgroup>
+          <optgroup label="THCS">
+            <option>6</option><option>7</option><option>8</option><option>9</option>
+          </optgroup>
+          <optgroup label="THPT">
+            <option>10</option><option>11</option><option>12</option>
+          </optgroup>
+        </select>
+      </div>
+      <div>
+        <label for="sotiet">Số tiết *</label>
+        <input id="sotiet" type="text" placeholder="Ví dụ: 2">
+      </div>
+    </div>
+
+    <label for="baihoc">Tên bài dạy / chủ đề *</label>
+    <input id="baihoc" type="text" placeholder="Ví dụ: Người đàn ông cô độc giữa rừng">
+
+    <label for="sach">Bộ sách giáo khoa (không bắt buộc)</label>
+    <input id="sach" type="text" placeholder="Ví dụ: Kết nối tri thức với cuộc sống">
+
+    <label for="ghichu">Ghi chú thêm cho AI (không bắt buộc)</label>
+    <textarea id="ghichu" placeholder="Ví dụ: lớp có nhiều học sinh yếu, cần thêm hoạt động củng cố; hoặc chỉ cần soạn phần Hoạt động 2..."></textarea>
+
+    <button class="go" onclick="taoLenhGiaoAn()">Tạo câu lệnh</button>
+  </div>
+
+  <!-- PANEL 2: MA TRẬN ĐỀ KIỂM TRA -->
+  <div class="card panel" id="panel-dekt">
+    <label for="mon2">Môn học *</label>
+    <input id="mon2" type="text" placeholder="Ví dụ: Toán, Ngữ văn...">
+
+    <div class="row">
+      <div>
+        <label for="lop2">Lớp *</label>
+        <select id="lop2">
+          <option value="">— Chọn lớp —</option>
+          <optgroup label="Tiểu học">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </optgroup>
+          <optgroup label="THCS">
+            <option>6</option><option>7</option><option>8</option><option>9</option>
+          </optgroup>
+          <optgroup label="THPT">
+            <option>10</option><option>11</option><option>12</option>
+          </optgroup>
+        </select>
+      </div>
+      <div>
+        <label for="kyKt">Kỳ kiểm tra *</label>
+        <select id="kyKt">
+          <option value="">— Chọn —</option>
+          <option>Giữa học kỳ I</option>
+          <option>Cuối học kỳ I</option>
+          <option>Giữa học kỳ II</option>
+          <option>Cuối học kỳ II / Cuối năm</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="thoigian">Thời gian làm bài</label>
+    <input id="thoigian" type="text" placeholder="Ví dụ: 45 phút">
+
+    <label for="noidung">Nội dung / chủ đề đã dạy cần kiểm tra *</label>
+    <textarea id="noidung" placeholder="Ví dụ: Chương 1 - Số hữu tỉ; Chương 2 - Hàm số và đồ thị..."></textarea>
+
+    <label for="hinhthuc">Hình thức đề (không bắt buộc)</label>
+    <input id="hinhthuc" type="text" placeholder="Ví dụ: 70% trắc nghiệm, 30% tự luận">
+
+    <label for="ghichu2">Ghi chú thêm cho AI (không bắt buộc)</label>
+    <textarea id="ghichu2" placeholder="Ví dụ: chỉ cần lập ma trận và đặc tả, chưa cần soạn đề chi tiết"></textarea>
+
+    <button class="go" onclick="taoLenhDeKt()">Tạo câu lệnh</button>
+  </div>
+
+  <div class="card" id="output-wrap">
+    <label for="output">Câu lệnh đã tạo — sao chép và dán vào AI chat của bạn</label>
+    <textarea id="output" readonly></textarea>
+    <button class="copy-btn" onclick="copyOutput()" id="copyBtn">📋 Sao chép</button>
+  </div>
+
+  <p class="legal">
+    Soạn dựa trên khung Công văn 5512/BGDĐT-GDTrH, Công văn 2345/BGDĐT-GDTH, Thông tư 22/2021/TT-BGDĐT, Thông tư 27/2020/TT-BGDĐT và Thông tư 89/2026/TT-BGDĐT theo Chương trình GDPT 2018.
+    Quy định có thể được Bộ GDĐT sửa đổi theo thời gian — kết quả AI tạo ra là bản nháp, thầy/cô cần rà soát lại trước khi sử dụng chính thức.
+  </p>
+</div>
+
+<script>
+function switchTab(name) {
+  document.getElementById('tab-giaoan').classList.toggle('active', name === 'giaoan');
+  document.getElementById('tab-dekt').classList.toggle('active', name === 'dekt');
+  document.getElementById('panel-giaoan').classList.toggle('active', name === 'giaoan');
+  document.getElementById('panel-dekt').classList.toggle('active', name === 'dekt');
+  document.getElementById('output-wrap').style.display = 'none';
+}
+
+function capHoc(lop) {
+  const n = parseInt(lop, 10);
+  if (n >= 1 && n <= 5) return "Tiểu học";
+  if (n >= 6 && n <= 9) return "THCS";
+  return "THPT";
+}
+
+function showOutput(prompt) {
+  document.getElementById('output').value = prompt;
+  document.getElementById('output-wrap').style.display = 'block';
+  document.getElementById('output-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function taoLenhGiaoAn() {
+  const mon = document.getElementById('mon').value.trim();
+  const lop = document.getElementById('lop').value;
+  const sotiet = document.getElementById('sotiet').value.trim();
+  const baihoc = document.getElementById('baihoc').value.trim();
+  const sach = document.getElementById('sach').value.trim();
+  const ghichu = document.getElementById('ghichu').value.trim();
+
+  if (!mon || !lop || !sotiet || !baihoc) {
+    alert("Vui lòng điền đủ: Môn học, Lớp, Số tiết, Tên bài dạy.");
+    return;
+  }
+
+  const cap = capHoc(lop);
+  const khung = (cap === "Tiểu học")
+    ? `Vì là lớp ${lop} (cấp Tiểu học), hãy áp dụng khung "Kế hoạch bài dạy" theo Phụ lục 3, Công văn 2345/BGDĐT-GDTH (07/6/2021): gồm Yêu cầu cần đạt; Đồ dùng dạy học; các hoạt động Mở đầu / Hình thành kiến thức mới (nếu có) / Luyện tập, thực hành / Vận dụng, trải nghiệm (nếu có); Điều chỉnh sau bài dạy (nếu có).`
+    : `Vì là lớp ${lop} (cấp ${cap}), hãy áp dụng khung "Kế hoạch bài dạy" theo Phụ lục IV, Công văn 5512/BGDĐT-GDTrH (18/12/2020): Mục tiêu (Kiến thức / Năng lực / Phẩm chất); Thiết bị dạy học và học liệu; Tiến trình dạy học gồm đủ 4 hoạt động (Mở đầu — Hình thành kiến thức mới — Luyện tập — Vận dụng), mỗi hoạt động có đủ 4 phần: Mục tiêu, Nội dung, Sản phẩm, Tổ chức thực hiện.`;
+
+  let prompt = `Bạn là trợ lý soạn giáo án cho giáo viên Việt Nam, tuân thủ đúng Chương trình giáo dục phổ thông 2018 (Thông tư 32/2018/TT-BGDĐT) và các văn bản hướng dẫn của Bộ GDĐT.
+
+Hãy soạn một "Kế hoạch bài dạy" (giáo án) hoàn chỉnh với thông tin sau:
+- Môn học: ${mon}
+- Lớp: ${lop} (cấp ${cap})
+- Tên bài dạy: ${baihoc}
+- Số tiết thực hiện: ${sotiet}${sach ? `\n- Bộ sách giáo khoa: ${sach} (chỉ tham khảo văn phong, không chép nguyên văn nội dung sách)` : ""}
+
+${khung}
+
+Yêu cầu khi soạn:
+1. Ghi rõ căn cứ pháp lý (số công văn/thông tư) ở đầu kế hoạch bài dạy.
+2. Mục tiêu phải cụ thể, đo lường được, đúng với nội dung thật của bài "${baihoc}" (không viết chung chung).
+3. Không viết lời thoại cụ thể của giáo viên/học sinh — chỉ mô tả hành động tổ chức dạy học.
+4. Văn phong hành chính-sư phạm: không mở đầu kiểu trò chuyện ("Dưới đây là...", "Chắc chắn rồi!"), câu ngắn, khách quan, không sáo rỗng.
+5. Nếu không chắc chắn yêu cầu cần đạt chính xác của chương trình môn ${mon} lớp ${lop}, hãy nói rõ điều đó thay vì tự suy diễn.
+6. Cuối kết quả, nhắc rằng đây là bản nháp và quy định có thể được cập nhật, cần đối chiếu lại văn bản mới nhất.${ghichu ? `\n\nGhi chú thêm: ${ghichu}` : ""}`;
+
+  showOutput(prompt);
+}
+
+function taoLenhDeKt() {
+  const mon = document.getElementById('mon2').value.trim();
+  const lop = document.getElementById('lop2').value;
+  const ky = document.getElementById('kyKt').value;
+  const thoigian = document.getElementById('thoigian').value.trim();
+  const noidung = document.getElementById('noidung').value.trim();
+  const hinhthuc = document.getElementById('hinhthuc').value.trim();
+  const ghichu2 = document.getElementById('ghichu2').value.trim();
+
+  if (!mon || !lop || !ky || !noidung) {
+    alert("Vui lòng điền đủ: Môn học, Lớp, Kỳ kiểm tra, Nội dung cần kiểm tra.");
+    return;
+  }
+
+  const cap = capHoc(lop);
+  const mucdo = (cap === "Tiểu học")
+    ? `Vì là lớp ${lop} (cấp Tiểu học), xây dựng đề theo 3 mức độ quy định tại Thông tư 27/2020/TT-BGDĐT, Điều 7: Mức 1 (nhận biết, nhắc lại/mô tả nội dung đã học), Mức 2 (kết nối, sắp xếp nội dung đã học), Mức 3 (vận dụng vào tình huống mới). Chấm theo thang điểm 10, không cho điểm thập phân.`
+    : `Vì là lớp ${lop} (cấp ${cap}), xây dựng đề theo 4 mức độ quy định tại Công văn 5512/BGDĐT-GDTrH và Thông tư 22/2021/TT-BGDĐT, Điều 7: Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao.`;
+
+  let prompt = `Bạn là trợ lý xây dựng đề kiểm tra cho giáo viên Việt Nam, tuân thủ đúng Chương trình giáo dục phổ thông 2018 và các văn bản hướng dẫn của Bộ GDĐT về kiểm tra, đánh giá định kỳ.
+
+Hãy lập ma trận và bản đặc tả đề kiểm tra với thông tin sau:
+- Môn học: ${mon}
+- Lớp: ${lop} (cấp ${cap})
+- Kỳ kiểm tra: ${ky}${thoigian ? `\n- Thời gian làm bài: ${thoigian}` : ""}
+- Nội dung/chủ đề đã dạy cần kiểm tra: ${noidung}${hinhthuc ? `\n- Hình thức đề mong muốn: ${hinhthuc}` : ""}
+
+${mucdo}
+
+Yêu cầu khi soạn:
+1. Lập bảng ma trận: nội dung/chủ đề × mức độ nhận thức × số câu/điểm số, tổng điểm quy về thang 10.
+2. Viết bản đặc tả: mỗi câu hỏi thuộc chủ đề nào, mức độ nào, yêu cầu cần đạt nào, dạng câu hỏi.
+3. Bám sát đúng nội dung đã nêu ở trên, không kiểm tra kiến thức ngoài phạm vi đã dạy.
+4. Văn phong hành chính-sư phạm: không mở đầu kiểu trò chuyện, câu ngắn, khách quan, dùng đúng thuật ngữ (ma trận, đặc tả, yêu cầu cần đạt, mức độ nhận thức).
+5. Không chép nguyên văn câu hỏi có sẵn từ sách giáo khoa hoặc ngân hàng đề có bản quyền.
+6. Cuối kết quả, nhắc rằng đây là bản nháp, cần rà soát lại trước khi sử dụng chính thức.${ghichu2 ? `\n\nGhi chú thêm: ${ghichu2}` : ""}`;
+
+  showOutput(prompt);
+}
+
+function copyOutput() {
+  const out = document.getElementById('output');
+  out.select();
+  out.setSelectionRange(0, 999999);
+  try {
+    navigator.clipboard.writeText(out.value);
+  } catch (e) {
+    document.execCommand('copy');
+  }
+  const btn = document.getElementById('copyBtn');
+  const original = btn.textContent;
+  btn.textContent = "✓ Đã sao chép";
+  btn.classList.add('copied');
+  setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
+}
+</script>
+</body>
+</html>
