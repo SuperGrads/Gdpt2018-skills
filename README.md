@@ -23,6 +23,12 @@ Lấy cảm hứng từ dự án [education-agent-skills](https://github.com/Gar
 | [`hinh-thuc-va-xep-loai`](domains/02-kiem-tra-danh-gia/hinh-thuc-va-xep-loai/SKILL.md) | Hỏi về hình thức đánh giá, cách tính điểm, xếp loại học lực/rèn luyện, điều kiện lên lớp, khen thưởng |
 | [`ma-tran-dac-ta-de-kiem-tra`](domains/02-kiem-tra-danh-gia/ma-tran-dac-ta-de-kiem-tra/SKILL.md) | Lập ma trận, bản đặc tả và soạn đề kiểm tra định kỳ |
 
+## Domain 3: Rà soát chất lượng đầu ra
+
+| Skill | Dùng khi nào |
+|---|---|
+| [`kiem-tra-dau-ra`](domains/03-ra-soat-chat-luong/kiem-tra-dau-ra/SKILL.md) | Tự rà soát lại một giáo án/đề kiểm tra đã soạn (bằng AI hoặc tự viết) — kiểm tra cấu trúc, văn phong, tự sửa lỗi khi có thể. Các skill ở Domain 1 và Domain 2 tự động gọi skill này sau khi soạn xong; cũng dùng được độc lập, chỉ cần dán văn bản và nói "kiểm tra giúp tôi". |
+
 ## Căn cứ pháp lý
 
 - Thông tư 32/2018/TT-BGDĐT (26/12/2018) — Chương trình GDPT tổng thể

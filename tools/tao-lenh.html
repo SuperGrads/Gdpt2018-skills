@@ -103,6 +103,7 @@
   <div class="tabs">
     <button class="tab-btn active" id="tab-giaoan" onclick="switchTab('giaoan')">Soạn kế hoạch bài dạy</button>
     <button class="tab-btn" id="tab-dekt" onclick="switchTab('dekt')">Lập ma trận đề kiểm tra</button>
+    <button class="tab-btn" id="tab-kiemtra" onclick="switchTab('kiemtra')">Kiểm tra lại bài đã soạn</button>
   </div>
 
   <!-- PANEL 1: KẾ HOẠCH BÀI DẠY -->
@@ -192,6 +193,22 @@
     <button class="go" onclick="taoLenhDeKt()">Tạo câu lệnh</button>
   </div>
 
+  <!-- PANEL 3: KIỂM TRA LẠI -->
+  <div class="card panel" id="panel-kiemtra">
+    <label for="loaivb">Đây là loại văn bản gì? *</label>
+    <select id="loaivb">
+      <option value="">— Chọn —</option>
+      <option value="Kế hoạch bài dạy / giáo án">Kế hoạch bài dạy / giáo án</option>
+      <option value="Ma trận / đề kiểm tra">Ma trận / đề kiểm tra</option>
+      <option value="Không rõ, nhờ AI tự nhận diện">Không rõ, nhờ AI tự nhận diện</option>
+    </select>
+
+    <label for="noidungct">Dán toàn bộ nội dung cần kiểm tra vào đây *</label>
+    <textarea id="noidungct" style="min-height:160px" placeholder="Dán nguyên văn kế hoạch bài dạy hoặc đề kiểm tra đã soạn (dù do bạn tự viết hay do AI soạn) vào đây..."></textarea>
+
+    <button class="go" onclick="taoLenhKiemTra()">Tạo câu lệnh kiểm tra</button>
+  </div>
+
   <div class="card" id="output-wrap">
     <label for="output">Câu lệnh đã tạo — sao chép và dán vào AI chat của bạn</label>
     <textarea id="output" readonly></textarea>
@@ -208,8 +225,10 @@
 function switchTab(name) {
   document.getElementById('tab-giaoan').classList.toggle('active', name === 'giaoan');
   document.getElementById('tab-dekt').classList.toggle('active', name === 'dekt');
+  document.getElementById('tab-kiemtra').classList.toggle('active', name === 'kiemtra');
   document.getElementById('panel-giaoan').classList.toggle('active', name === 'giaoan');
   document.getElementById('panel-dekt').classList.toggle('active', name === 'dekt');
+  document.getElementById('panel-kiemtra').classList.toggle('active', name === 'kiemtra');
   document.getElementById('output-wrap').style.display = 'none';
 }
 
@@ -301,6 +320,35 @@ Yêu cầu khi soạn:
 4. Văn phong hành chính-sư phạm: không mở đầu kiểu trò chuyện, câu ngắn, khách quan, dùng đúng thuật ngữ (ma trận, đặc tả, yêu cầu cần đạt, mức độ nhận thức).
 5. Không chép nguyên văn câu hỏi có sẵn từ sách giáo khoa hoặc ngân hàng đề có bản quyền.
 6. Cuối kết quả, nhắc rằng đây là bản nháp, cần rà soát lại trước khi sử dụng chính thức.${ghichu2 ? `\n\nGhi chú thêm: ${ghichu2}` : ""}`;
+
+  showOutput(prompt);
+}
+
+function taoLenhKiemTra() {
+  const loai = document.getElementById('loaivb').value;
+  const noidungct = document.getElementById('noidungct').value.trim();
+
+  if (!loai || !noidungct) {
+    alert("Vui lòng chọn loại văn bản và dán nội dung cần kiểm tra.");
+    return;
+  }
+
+  let prompt = `Bạn là trợ lý rà soát chất lượng tài liệu dạy học cho giáo viên Việt Nam, theo đúng Chương trình giáo dục phổ thông 2018 (Thông tư 32/2018/TT-BGDĐT) và các văn bản hướng dẫn của Bộ GDĐT (Công văn 5512, Công văn 2345, Thông tư 22/2021, Thông tư 27/2020, Thông tư 89/2026).
+
+Đây là một văn bản thuộc loại: ${loai}. Hãy kiểm tra lại nội dung dưới đây giúp tôi, không cần hỏi lại tôi thêm thông tin gì:
+
+"""
+${noidungct}
+"""
+
+Yêu cầu khi kiểm tra:
+1. Xác định đúng cấp học (Tiểu học/THCS/THPT) từ nội dung.
+2. Kiểm tra cấu trúc có đủ, đúng khung quy định không (thiếu mục nào, sai thứ tự không).
+3. Kiểm tra văn phong có bị "giọng AI" không (mở đầu kiểu trò chuyện, cụm sáo rỗng, lời thoại cụ thể thay vì mô tả hành động...).
+4. Nếu phát hiện lỗi về cấu trúc, định dạng, văn phong: hãy tự sửa luôn và đưa ra bản đã sửa hoàn chỉnh, không hỏi lại tôi.
+5. Nếu nghi ngờ nội dung chuyên môn (ví dụ yêu cầu cần đạt, phạm vi kiến thức) có thể chưa chính xác, hãy nêu rõ nghi vấn đó bằng lời dễ hiểu, không dùng thuật ngữ kỹ thuật hay trích số điều khoản.
+6. Nếu không có lỗi, xác nhận ngắn gọn, không liệt kê dài dòng.
+7. Cuối cùng, nhắc rằng đây là bước tự kiểm tra bằng AI, không thay thế việc tổ chuyên môn rà soát trước khi áp dụng chính thức.`;
 
   showOutput(prompt);
 }

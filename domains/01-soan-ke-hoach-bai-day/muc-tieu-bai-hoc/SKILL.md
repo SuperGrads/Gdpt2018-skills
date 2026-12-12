@@ -48,3 +48,4 @@ Viết theo văn phong hành chính–sư phạm (xem mục "Văn phong" trong s
 - **Không tự bịa yêu cầu cần đạt**: nếu không chắc chắn yêu cầu cần đạt chính xác của chương trình môn học/lớp đó, nói rõ điều này với người dùng và đề nghị họ cung cấp hoặc đối chiếu chương trình môn học trong Thông tư 32/2018/TT-BGDĐT, thay vì suy đoán.
 - Mục tiêu phải **đo lường được** và **khớp với các hoạt động học** sẽ thiết kế ở phần Tiến trình dạy học (dùng cùng skill `hoat-dong-hoc` nếu soạn tiếp phần đó).
 - Độ dài mục tiêu tỉ lệ với số tiết: bài 1 tiết không nên có mục tiêu dài dòng như bài 3–4 tiết.
+- Sau khi viết xong, áp dụng skill `kiem-tra-dau-ra` (Checklist A, mục "Mục tiêu") để tự rà soát lại trước khi đưa kết quả cuối.

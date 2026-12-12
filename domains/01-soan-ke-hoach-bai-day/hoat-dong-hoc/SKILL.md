@@ -70,3 +70,4 @@ Viết theo văn phong hành chính–sư phạm (xem mục "Văn phong" trong s
 - Kiểm tra, đánh giá thường xuyên lồng ghép ngay trong hoạt động (qua hỏi-đáp, sản phẩm học tập), không tách thành mục riêng ở cấp THCS/THPT.
 - Mỗi hoạt động phải khớp với mục tiêu đã viết ở phần "Mục tiêu bài học" (dùng cùng skill `muc-tieu-bai-hoc`) — không thiết kế hoạt động lạc khỏi mục tiêu.
 - Không bắt buộc Hoạt động vận dụng cho mọi bài/mọi tiết — chỉ thực hiện khi nội dung phù hợp.
+- Sau khi viết xong, áp dụng skill `kiem-tra-dau-ra` (Checklist A) để tự rà soát lại trước khi đưa kết quả cuối.

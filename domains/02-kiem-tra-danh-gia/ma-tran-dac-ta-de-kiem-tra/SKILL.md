@@ -64,3 +64,7 @@ Chỉ soạn câu hỏi sau khi đã có ma trận + đặc tả, để bảo đ
 ## Văn phong
 
 Theo mục "Văn phong" chung của domain 01 (hành chính–sư phạm, không mào đầu kiểu trò chuyện, dùng đúng thuật ngữ: ma trận, đặc tả, yêu cầu cần đạt, mức độ nhận thức).
+
+## Bước 6 — Tự rà soát trước khi đưa kết quả cuối
+
+Sau khi lập xong ma trận/đặc tả, áp dụng skill `kiem-tra-dau-ra` (Checklist B) để tự kiểm tra lại trước khi trả kết quả cho giáo viên.

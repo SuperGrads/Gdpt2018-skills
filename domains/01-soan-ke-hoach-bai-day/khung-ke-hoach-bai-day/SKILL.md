@@ -114,6 +114,10 @@ Kế hoạch bài dạy thuộc văn phong hành chính–sư phạm, không ph�
 - Tránh các cụm sáo rỗng AI hay chèn: "đóng vai trò quan trọng", "không thể phủ nhận rằng", "góp phần không nhỏ vào"...
 - Giữ đúng thuật ngữ chính thức (yêu cầu cần đạt, phẩm chất, năng lực, tổ chức thực hiện...), không thay bằng từ đồng nghĩa tự chế.
 
+## Bước 5 — Tự rà soát trước khi đưa kết quả cuối
+
+Sau khi soạn xong, áp dụng skill `kiem-tra-dau-ra` (Checklist A) để tự kiểm tra lại cấu trúc, mục tiêu, văn phong trước khi trả kết quả cho giáo viên. Tự sửa lỗi cấu trúc/văn phong nếu phát hiện, không cần hỏi lại.
+
 ## Luôn nhắc
 
 Ở cuối kết quả, thêm một dòng ngắn:
