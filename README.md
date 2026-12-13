@@ -45,6 +45,8 @@ Mở file SKILL.md của skill muốn dùng, copy toàn bộ nội dung, dán v�
 - **Claude**: lưu làm skill cá nhân, hoặc dán vào phần hướng dẫn của Project.
 - **ChatGPT**: dán vào "Custom Instructions" hoặc phần hướng dẫn của một Custom GPT.
 - **Grok / Gemini / công cụ khác**: dán vào system prompt / custom instructions tương ứng.
+- **Perplexity**: vào **Spaces** (còn gọi "Projects") → tạo một Space mới → dán nội dung SKILL.md vào ô "Custom Instructions" của Space đó. Mọi câu hỏi hỏi trong Space này sẽ tự áp dụng theo skill.
+- **Muse** (trợ lý AI của Meta): hiện Muse chủ yếu cho tùy chỉnh tên/tính cách/giọng điệu qua trò chuyện, chưa thấy ô riêng để nạp một văn bản hướng dẫn dài như SKILL.md. Cách tạm thời: dán nguyên nội dung skill vào đầu cuộc trò chuyện và nói "hãy làm theo hướng dẫn này cho các yêu cầu sau" — có thể chỉ áp dụng trong phiên chat đó, chưa chắc lưu lại lâu dài như Perplexity Spaces hay Claude Project.
 
 Sau đó gõ yêu cầu bằng lời tự nhiên, ví dụ: *"Soạn giúp tôi kế hoạch bài dạy môn Ngữ văn lớp 7, bài ..., dạy 2 tiết."*
 
