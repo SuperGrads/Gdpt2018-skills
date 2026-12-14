@@ -1,13 +1,13 @@
 ---
 name: ma-tran-dac-ta-de-kiem-tra
-description: Dùng khi giáo viên cần xây dựng ma trận và bản đặc tả đề kiểm tra định kỳ (giữa kỳ, cuối kỳ) cho một môn học/lớp cụ thể, theo đúng yêu cầu của Bộ GDĐT, ở Tiểu học, THCS hoặc THPT.
-domain: 02-kiem-tra-danh-gia
-cap-ap-dung: [Tiểu học, THCS, THPT]
-can-cu-phap-ly:
-  - "Công văn 5512/BGDĐT-GDTrH, mục 4 (Kế hoạch kiểm tra, đánh giá định kỳ — THCS, THPT)"
-  - "Thông tư 22/2021/TT-BGDĐT, Điều 7 (THCS, THPT)"
-  - "Thông tư 27/2020/TT-BGDĐT, Điều 7 (Tiểu học)"
-do-tin-cay: "Theo văn bản pháp quy hiện hành của Bộ GDĐT."
+description: "Dùng khi giáo viên cần xây dựng ma trận và bản đặc tả đề kiểm tra định kỳ (giữa kỳ, cuối kỳ) cho một môn học/lớp cụ thể, theo đúng yêu cầu của Bộ GDĐT, ở Tiểu học, THCS hoặc THPT."
+license: CC-BY-SA-4.0
+metadata:
+  domain: "02-kiem-tra-danh-gia"
+  cap-ap-dung: "Tiểu học; THCS; THPT"
+  can-cu-phap-ly: "Công văn 5512/BGDĐT-GDTrH, mục 4 (Kế hoạch kiểm tra, đánh giá định kỳ — THCS, THPT); Thông tư 22/2021/TT-BGDĐT, Điều 7 (THCS, THPT); Thông tư 27/2020/TT-BGDĐT, Điều 7 (Tiểu học)"
+  do-tin-cay: "Theo văn bản pháp quy hiện hành của Bộ GDĐT."
+  version: "1.1.0"
 ---
 
 # Xây dựng ma trận và bản đặc tả đề kiểm tra định kỳ

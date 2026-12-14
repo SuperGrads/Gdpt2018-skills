@@ -1,12 +1,13 @@
 ---
 name: hoat-dong-hoc
-description: Dùng khi cần thiết kế chi tiết tiến trình dạy học (phần "III. Tiến trình dạy học" của kế hoạch bài dạy) — các hoạt động học theo đúng chuẩn GDPT 2018, cho mọi môn/lớp.
-domain: 01-soan-ke-hoach-bai-day
-cap-ap-dung: [Tiểu học, THCS, THPT]
-can-cu-phap-ly:
-  - "Công văn 5512/BGDĐT-GDTrH, Phụ lục IV, mục III và phần Ghi chú (THCS/THPT)"
-  - "Công văn 2345/BGDĐT-GDTH, Phụ lục 3, mục 3 (Tiểu học)"
-do-tin-cay: "Theo văn bản pháp quy hiện hành của Bộ GDĐT."
+description: "Dùng khi cần thiết kế chi tiết tiến trình dạy học (phần \"III. Tiến trình dạy học\" của kế hoạch bài dạy) — các hoạt động học theo đúng chuẩn GDPT 2018, cho mọi môn/lớp."
+license: CC-BY-SA-4.0
+metadata:
+  domain: "01-soan-ke-hoach-bai-day"
+  cap-ap-dung: "Tiểu học; THCS; THPT"
+  can-cu-phap-ly: "Công văn 5512/BGDĐT-GDTrH, Phụ lục IV, mục III và phần Ghi chú (THCS/THPT); Công văn 2345/BGDĐT-GDTH, Phụ lục 3, mục 3 (Tiểu học)"
+  do-tin-cay: "Theo văn bản pháp quy hiện hành của Bộ GDĐT."
+  version: "1.1.0"
 ---
 
 # Thiết kế tiến trình dạy học (hoạt động học)

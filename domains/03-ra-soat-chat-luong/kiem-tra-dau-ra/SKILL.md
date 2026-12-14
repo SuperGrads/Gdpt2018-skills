@@ -1,14 +1,13 @@
 ---
 name: kiem-tra-dau-ra
-description: Dùng để tự rà soát lại một kế hoạch bài dạy (giáo án), mục tiêu bài học, hoạt động học, hoặc ma trận/đề kiểm tra đã soạn — bằng AI hoặc do giáo viên tự viết — xem có đúng khung pháp lý GDPT 2018, đúng văn phong, có lỗi hay thiếu sót gì không, và tự sửa khi có thể.
-domain: 03-ra-soat-chat-luong
-cap-ap-dung: [Tiểu học, THCS, THPT]
-can-cu-phap-ly:
-  - "Công văn 5512/BGDĐT-GDTrH ngày 18/12/2020, Phụ lục IV"
-  - "Công văn 2345/BGDĐT-GDTH ngày 07/6/2021, Phụ lục 3"
-  - "Thông tư 32/2018/TT-BGDĐT ngày 26/12/2018"
-  - "Thông tư 22/2021/TT-BGDĐT, Thông tư 27/2020/TT-BGDĐT, Thông tư 89/2026/TT-BGDĐT"
-do-tin-cay: "Đây là công cụ hỗ trợ rà soát bằng AI, không thay thế việc giáo viên/tổ chuyên môn kiểm duyệt trước khi áp dụng chính thức."
+description: "Dùng để tự rà soát lại một kế hoạch bài dạy (giáo án), mục tiêu bài học, hoạt động học, hoặc ma trận/đề kiểm tra đã soạn — bằng AI hoặc do giáo viên tự viết — xem có đúng khung pháp lý GDPT 2018, đúng văn phong, có lỗi hay thiếu sót gì không, và tự sửa khi có thể."
+license: CC-BY-SA-4.0
+metadata:
+  domain: "03-ra-soat-chat-luong"
+  cap-ap-dung: "Tiểu học; THCS; THPT"
+  can-cu-phap-ly: "Công văn 5512/BGDĐT-GDTrH ngày 18/12/2020, Phụ lục IV; Công văn 2345/BGDĐT-GDTH ngày 07/6/2021, Phụ lục 3; Thông tư 32/2018/TT-BGDĐT ngày 26/12/2018; Thông tư 22/2021/TT-BGDĐT, Thông tư 27/2020/TT-BGDĐT, Thông tư 89/2026/TT-BGDĐT"
+  do-tin-cay: "Đây là công cụ hỗ trợ rà soát bằng AI, không thay thế việc giáo viên/tổ chuyên môn kiểm duyệt trước khi áp dụng chính thức."
+  version: "1.1.0"
 ---
 
 # Kiểm tra lại đầu ra (giáo án / đề kiểm tra)

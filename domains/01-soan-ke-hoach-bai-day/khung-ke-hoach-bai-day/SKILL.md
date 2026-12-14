@@ -1,13 +1,13 @@
 ---
 name: khung-ke-hoach-bai-day
-description: Dùng khi giáo viên Việt Nam (Tiểu học, THCS, THPT) nhờ soạn, dựng khung, hoặc kiểm tra "kế hoạch bài dạy" / "giáo án" cho một bài học cụ thể, ở bất kỳ môn học nào, theo chương trình GDPT 2018.
-domain: 01-soan-ke-hoach-bai-day
-cap-ap-dung: [Tiểu học, THCS, THPT]
-can-cu-phap-ly:
-  - "Công văn 5512/BGDĐT-GDTrH ngày 18/12/2020, Phụ lục IV (khung Kế hoạch bài dạy THCS, THPT)"
-  - "Công văn 2345/BGDĐT-GDTH ngày 07/6/2021, Phụ lục 3 (khung Kế hoạch bài dạy Tiểu học)"
-  - "Thông tư 32/2018/TT-BGDĐT ngày 26/12/2018 (Chương trình GDPT tổng thể)"
-do-tin-cay: "Theo văn bản pháp quy hiện hành của Bộ GDĐT — kiểm tra lại số hiệu/ngày hiệu lực trước khi dùng, vì quy định có thể được sửa đổi."
+description: "Dùng khi giáo viên Việt Nam (Tiểu học, THCS, THPT) nhờ soạn, dựng khung, hoặc kiểm tra \"kế hoạch bài dạy\" / \"giáo án\" cho một bài học cụ thể, ở bất kỳ môn học nào, theo chương trình GDPT 2018."
+license: CC-BY-SA-4.0
+metadata:
+  domain: "01-soan-ke-hoach-bai-day"
+  cap-ap-dung: "Tiểu học; THCS; THPT"
+  can-cu-phap-ly: "Công văn 5512/BGDĐT-GDTrH ngày 18/12/2020, Phụ lục IV (khung Kế hoạch bài dạy THCS, THPT); Công văn 2345/BGDĐT-GDTH ngày 07/6/2021, Phụ lục 3 (khung Kế hoạch bài dạy Tiểu học); Thông tư 32/2018/TT-BGDĐT ngày 26/12/2018 (Chương trình GDPT tổng thể)"
+  do-tin-cay: "Theo văn bản pháp quy hiện hành của Bộ GDĐT — kiểm tra lại số hiệu/ngày hiệu lực trước khi dùng, vì quy định có thể được sửa đổi."
+  version: "1.1.0"
 ---
 
 # Khung kế hoạch bài dạy (giáo án) — GDPT 2018

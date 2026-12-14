@@ -1,13 +1,13 @@
 ---
 name: muc-tieu-bai-hoc
-description: Dùng khi cần viết hoặc rà soát mục tiêu bài học (phần "I. Mục tiêu" của kế hoạch bài dạy) theo đúng 3 thành phần Kiến thức/Năng lực/Phẩm chất của chương trình GDPT 2018, cho bất kỳ môn/lớp nào.
-domain: 01-soan-ke-hoach-bai-day
-cap-ap-dung: [Tiểu học, THCS, THPT]
-can-cu-phap-ly:
-  - "Thông tư 32/2018/TT-BGDĐT ngày 26/12/2018 (Chương trình GDPT tổng thể — 5 phẩm chất, 10 năng lực)"
-  - "Công văn 5512/BGDĐT-GDTrH, Phụ lục IV, mục I (THCS/THPT)"
-  - "Công văn 2345/BGDĐT-GDTH, Phụ lục 3, mục 1 'Yêu cầu cần đạt' (Tiểu học)"
-do-tin-cay: "Theo văn bản pháp quy hiện hành — danh mục yêu cầu cần đạt cụ thể từng môn/lớp cần đối chiếu chương trình môn học tương ứng, không suy diễn."
+description: "Dùng khi cần viết hoặc rà soát mục tiêu bài học (phần \"I. Mục tiêu\" của kế hoạch bài dạy) theo đúng 3 thành phần Kiến thức/Năng lực/Phẩm chất của chương trình GDPT 2018, cho bất kỳ môn/lớp nào."
+license: CC-BY-SA-4.0
+metadata:
+  domain: "01-soan-ke-hoach-bai-day"
+  cap-ap-dung: "Tiểu học; THCS; THPT"
+  can-cu-phap-ly: "Thông tư 32/2018/TT-BGDĐT ngày 26/12/2018 (Chương trình GDPT tổng thể — 5 phẩm chất, 10 năng lực); Công văn 5512/BGDĐT-GDTrH, Phụ lục IV, mục I (THCS/THPT); Công văn 2345/BGDĐT-GDTH, Phụ lục 3, mục 1 'Yêu cầu cần đạt' (Tiểu học)"
+  do-tin-cay: "Theo văn bản pháp quy hiện hành — danh mục yêu cầu cần đạt cụ thể từng môn/lớp cần đối chiếu chương trình môn học tương ứng, không suy diễn."
+  version: "1.1.0"
 ---
 
 # Viết mục tiêu bài học theo GDPT 2018

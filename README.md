@@ -1,6 +1,6 @@
 # Skill AI cho giáo dục Việt Nam (GDPT 2018)
 
-Thư viện skill AI mở, giúp AI (Claude, ChatGPT, Grok, Gemini, hoặc bất kỳ công cụ nào hỗ trợ định dạng Agent Skills) hỗ trợ giáo viên Việt Nam soạn giảng **đúng khung pháp quy hiện hành của Bộ GDĐT**, thay vì áp dụng các mẫu giáo án chung chung không phù hợp với chương trình Việt Nam.
+Thư viện skill AI mở, giúp AI (Claude, ChatGPT, Gemini, Grok, Perplexity, Google Antigravity, Meta Muse, hoặc bất kỳ công cụ nào hỗ trợ định dạng Agent Skills) hỗ trợ giáo viên Việt Nam soạn giảng **đúng khung pháp quy hiện hành của Bộ GDĐT**, thay vì áp dụng các mẫu giáo án chung chung không phù hợp với chương trình Việt Nam.
 
 Lấy cảm hứng từ dự án [education-agent-skills](https://github.com/GarethManning/education-agent-skills) của Gareth Manning, nhưng xây lại hoàn toàn dựa trên văn bản pháp quy của Việt Nam.
 
@@ -40,20 +40,52 @@ Lấy cảm hứng từ dự án [education-agent-skills](https://github.com/Gar
 
 ## Cách dùng
 
-### Cách 1 — Dán trực tiếp vào AI chat
-Mở file SKILL.md của skill muốn dùng, copy toàn bộ nội dung, dán vào:
-- **Claude**: lưu làm skill cá nhân, hoặc dán vào phần hướng dẫn của Project.
-- **ChatGPT**: dán vào "Custom Instructions" hoặc phần hướng dẫn của một Custom GPT.
-- **Grok / Gemini / công cụ khác**: dán vào system prompt / custom instructions tương ứng.
-- **Perplexity**: vào **Spaces** (còn gọi "Projects") → tạo một Space mới → dán nội dung SKILL.md vào ô "Custom Instructions" của Space đó. Mọi câu hỏi hỏi trong Space này sẽ tự áp dụng theo skill.
-- **Muse** (trợ lý AI của Meta): hiện Muse chủ yếu cho tùy chỉnh tên/tính cách/giọng điệu qua trò chuyện, chưa thấy ô riêng để nạp một văn bản hướng dẫn dài như SKILL.md. Cách tạm thời: dán nguyên nội dung skill vào đầu cuộc trò chuyện và nói "hãy làm theo hướng dẫn này cho các yêu cầu sau" — có thể chỉ áp dụng trong phiên chat đó, chưa chắc lưu lại lâu dài như Perplexity Spaces hay Claude Project.
+### Cách 1 — Cài làm skill (khuyên dùng)
+Claude, ChatGPT, Gemini, Grok, Perplexity, Google Antigravity… đều đã hỗ trợ tải skill lên. Mỗi nền tảng có hướng dẫn riêng trong [`docs/cai-dat/`](docs/cai-dat/):
 
-Sau đó gõ yêu cầu bằng lời tự nhiên, ví dụ: *"Soạn giúp tôi kế hoạch bài dạy môn Ngữ văn lớp 7, bài ..., dạy 2 tiết."*
+| Nền tảng | Gói | Hướng dẫn |
+|---|---|---|
+| Claude (claude.ai, ứng dụng) | 6 file trong [`dist/claude/`](dist/claude/) | [Claude](docs/cai-dat/claude.md) |
+| Claude Code | [gdpt2018-skills-tat-ca.zip](https://github.com/SuperGrads/gdpt2018-skills/raw/main/dist/gdpt2018-skills-tat-ca.zip) | [Claude Code](docs/cai-dat/claude-code.md) |
+| ChatGPT | 6 file trong [`dist/claude/`](dist/claude/) | [ChatGPT](docs/cai-dat/chatgpt.md) |
+| Gemini (Spark, Enterprise) | 6 file trong [`dist/claude/`](dist/claude/) | [Gemini](docs/cai-dat/gemini.md) |
+| Grok | 6 file trong [`dist/claude/`](dist/claude/) | [Grok](docs/cai-dat/grok.md) |
+| Google Antigravity | [gdpt2018-skills-tat-ca.zip](https://github.com/SuperGrads/gdpt2018-skills/raw/main/dist/gdpt2018-skills-tat-ca.zip) | [Antigravity](docs/cai-dat/antigravity.md) |
+| Perplexity (Computer, Spaces, API) | 6 file trong [`dist/perplexity/`](dist/perplexity/) | [Perplexity](docs/cai-dat/perplexity.md) |
+| Meta Muse | [gdpt2018-skills-tat-ca.md](https://github.com/SuperGrads/gdpt2018-skills/raw/main/dist/gdpt2018-skills-tat-ca.md) | [Muse](docs/cai-dat/muse.md) |
+| Công cụ khác | tùy cách công cụ nhận skill | [Công cụ khác](docs/cai-dat/cong-cu-khac.md) |
 
-### Cách 2 — Dùng trang tạo câu lệnh (không cần đọc/dán SKILL.md)
+**Nên cài đủ 6 skill**: các skill soạn giáo án và đề kiểm tra tự gọi `kiem-tra-dau-ra` để rà soát sau khi soạn.
+
+Sau khi cài, gõ yêu cầu bằng lời tự nhiên, ví dụ: *"Soạn giúp tôi kế hoạch bài dạy môn Ngữ văn lớp 7, bài ..., dạy 2 tiết."*
+
+### Cách 2 — Dán vào phần hướng dẫn của AI (khi nền tảng chưa có Skills)
+Dán nội dung [gdpt2018-skills-tat-ca.md](https://github.com/SuperGrads/gdpt2018-skills/raw/main/dist/gdpt2018-skills-tat-ca.md) (cả 6 skill) hoặc một file trong [`dist/mot-file/`](dist/mot-file/) (từng skill) vào:
+- **Claude**: phần hướng dẫn của Project.
+- **ChatGPT**: phần hướng dẫn của một GPT tùy chỉnh hoặc Project.
+- **Gemini**: phần hướng dẫn của một Gem.
+- **Perplexity**: ô Custom Instructions của một Space.
+- **Muse**: đính kèm file vào cuộc trò chuyện (xem [hướng dẫn Muse](docs/cai-dat/muse.md)).
+
+### Cách 3 — Dùng trang tạo câu lệnh (không cần cài gì)
 Mở file [`tools/tao-lenh.html`](tools/tao-lenh.html) bằng trình duyệt bất kỳ (không cần cài đặt, không cần internet), điền các ô: môn học, lớp, tên bài dạy, số tiết... Bấm "Tạo câu lệnh", sao chép kết quả và dán vào AI chat đang dùng (Claude, ChatGPT, Grok...).
 
 Trang này chỉ tạo ra **một câu lệnh văn bản** để dán đi, không tự gọi AI — nên dùng được với bất kỳ nền tảng AI nào, không bị khóa vào một hãng cụ thể.
+
+## Cấu trúc kho
+
+```
+domains/                       mã nguồn 6 skill (mỗi skill một thư mục có SKILL.md)
+dist/
+├── claude/                    mỗi skill một file zip, thư mục skill bên trong
+├── perplexity/                mỗi skill một file zip, SKILL.md ở gốc
+├── mot-file/                  mỗi skill một file .md
+├── gdpt2018-skills-tat-ca.zip cả 6 thư mục skill (Claude Code, Antigravity)
+└── gdpt2018-skills-tat-ca.md  cả 6 skill gộp một file (Muse, ô hướng dẫn tùy chỉnh)
+docs/cai-dat/                  hướng dẫn cài cho từng nền tảng
+tools/tao-lenh.html            trang tạo câu lệnh
+scripts/build.py               tạo lại thư mục dist/: python3 scripts/build.py
+```
 
 ## Giấy phép
 

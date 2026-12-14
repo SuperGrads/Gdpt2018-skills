@@ -1,13 +1,13 @@
 ---
 name: hinh-thuc-va-xep-loai
-description: Dùng khi giáo viên hỏi về hình thức đánh giá (thường xuyên/định kỳ, nhận xét/điểm số), cách tính điểm trung bình, xếp loại học lực/rèn luyện, điều kiện lên lớp, hoặc khen thưởng học sinh — ở bất kỳ cấp học nào, theo quy định hiện hành của Bộ GDĐT.
-domain: 02-kiem-tra-danh-gia
-cap-ap-dung: [Tiểu học, THCS, THPT]
-can-cu-phap-ly:
-  - "Thông tư 27/2020/TT-BGDĐT ngày 04/9/2020 (đánh giá học sinh Tiểu học)"
-  - "Thông tư 22/2021/TT-BGDĐT ngày 20/7/2021 (đánh giá học sinh THCS, THPT)"
-  - "Thông tư 89/2026/TT-BGDĐT ngày 16/10/2026 (sửa đổi, bổ sung cả hai thông tư trên, hiệu lực từ 01/12/2026)"
-do-tin-cay: "Theo văn bản pháp quy hiện hành — Thông tư 89/2026 vừa có hiệu lực, một số điều có thể tiếp tục được hướng dẫn chi tiết thêm; luôn đối chiếu bản mới nhất."
+description: "Dùng khi giáo viên hỏi về hình thức đánh giá (thường xuyên/định kỳ, nhận xét/điểm số), cách tính điểm trung bình, xếp loại học lực/rèn luyện, điều kiện lên lớp, hoặc khen thưởng học sinh — ở bất kỳ cấp học nào, theo quy định hiện hành của Bộ GDĐT."
+license: CC-BY-SA-4.0
+metadata:
+  domain: "02-kiem-tra-danh-gia"
+  cap-ap-dung: "Tiểu học; THCS; THPT"
+  can-cu-phap-ly: "Thông tư 27/2020/TT-BGDĐT ngày 04/9/2020 (đánh giá học sinh Tiểu học); Thông tư 22/2021/TT-BGDĐT ngày 20/7/2021 (đánh giá học sinh THCS, THPT); Thông tư 89/2026/TT-BGDĐT ngày 16/10/2026 (sửa đổi, bổ sung cả hai thông tư trên, hiệu lực từ 01/12/2026)"
+  do-tin-cay: "Theo văn bản pháp quy hiện hành — Thông tư 89/2026 vừa có hiệu lực, một số điều có thể tiếp tục được hướng dẫn chi tiết thêm; luôn đối chiếu bản mới nhất."
+  version: "1.1.0"
 ---
 
 # Hình thức đánh giá và xếp loại học sinh
